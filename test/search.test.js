@@ -52,12 +52,12 @@ describe('The fixture\'s search page', () => {
             expect(html).not.toContain('search__title')
         })
 
-        it(`${lang}: loads /js/search.js once, at the end of <body>`, () => {
+        it(`${lang}: loads /_nera/search.js once, at the end of <body>`, () => {
             const html = page(builds.default.public, file)
             const scripts = tags(html, 'script')
             expect(scripts.length).toBe(1)
-            expect(attr(scripts[0], 'src')).toBe('/js/search.js')
-            expect(html).toMatch(/<script src="\/js\/search\.js"><\/script>\s*<\/body>/)
+            expect(attr(scripts[0], 'src')).toBe('/_nera/search.js')
+            expect(html).toMatch(/<script src="\/_nera\/search\.js"><\/script>\s*<\/body>/)
         })
 
         it(`${lang}: links its slug twin in the language switch`, () => {
@@ -99,10 +99,11 @@ describe('The fixture\'s search page', () => {
         }
     })
 
-    it('ships plugin-search\'s search.js unchanged, and the build copies it to /js/', () => {
-        const shipped = fs.readFileSync(path.join(pluginDir, 'views', 'search.js'), 'utf-8')
-        expect(fs.readFileSync(path.join(ROOT, 'test', 'site', 'theme', 'assets', 'js', 'search.js'), 'utf-8')).toBe(shipped)
-        expect(fs.readFileSync(path.join(builds.default.public, 'js', 'search.js'), 'utf-8')).toBe(shipped)
+    it('takes plugin-search\'s own search.js, which the build copies to /_nera/', () => {
+        const shipped = fs.readFileSync(path.join(pluginDir, 'assets', 'search.js'), 'utf-8')
+        expect(fs.readFileSync(path.join(builds.default.public, '_nera', 'search.js'), 'utf-8')).toBe(shipped)
+        // the fixture keeps no copy of its own
+        expect(fs.existsSync(path.join(ROOT, 'test', 'site', 'theme', 'assets', 'js', 'search.js'))).toBe(false)
     })
 
     it('keeps the generated indexes out of git', () => {
@@ -115,7 +116,7 @@ describe('The fixture\'s search page', () => {
     it('sub: prefixes the script, the index URL and every result link with /sub', () => {
         for (const { file, index: indexFile } of LANGS) {
             const html = page(builds.sub.public, file)
-            expect(attr(tags(html, 'script')[0], 'src')).toBe('/sub/js/search.js')
+            expect(attr(tags(html, 'script')[0], 'src')).toBe('/sub/_nera/search.js')
             const input = tags(html, 'input').find((a) => /search__input/.test(a))
             expect(attr(input, 'data-search-index')).toBe(`/sub/${indexFile}`)
             for (const entry of index(builds.sub, indexFile)) expect(entry.href).toMatch(/^\/sub\//)
@@ -124,7 +125,7 @@ describe('The fixture\'s search page', () => {
 
     it('noplugins: has no search page, no index and no search.js', () => {
         const pub = builds.noplugins.public
-        for (const file of [...SEARCH_PAGES, 'search-index.json', 'search-index.de.json', path.join('js', 'search.js')]) {
+        for (const file of [...SEARCH_PAGES, 'search-index.json', 'search-index.de.json', path.join('_nera', 'search.js')]) {
             expect(fs.existsSync(path.join(pub, file)), file).toBe(false)
         }
     })

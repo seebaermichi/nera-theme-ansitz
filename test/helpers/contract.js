@@ -225,7 +225,7 @@ export const PLUGIN_CLASSES = {
     },
     // search.pug renders the input and the list, search.js the result items
     '@nera-static/plugin-search': {
-        range: '^2.3.1',
+        range: '^3.0.0',
         classes: [
             'search',
             'search__input',
@@ -237,7 +237,7 @@ export const PLUGIN_CLASSES = {
         ],
     },
     '@nera-static/plugin-social-media-links': {
-        range: '^2.3.0',
+        range: '^3.0.0',
         classes: [
             'social-media-links',
             'social-media-links__list',
