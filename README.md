@@ -166,63 +166,6 @@ include /vendor/plugin-tags/partials/tag-cloud
 include /vendor/plugin-page-pagination/page-pagination
 ```
 
-## Search
-
-The theme styles [`@nera-static/plugin-search`](https://www.npmjs.com/package/@nera-static/plugin-search) (an optional peer) but adds no seam, key or script for it: your site gets a search page with a page type of its own, the plugin's `search.js` on that page only, and a menu item. The theme's pages stay without JavaScript.
-
-```bash
-npm install @nera-static/plugin-search
-npx nera-search     # copies the templates and theme/assets/js/search.js
-```
-
-```yaml
-# config/search.yaml — a multilingual site: one index per language
-group_by_lang: true
-```
-
-```yaml
-# config/plugin-order.yaml — plugin-search last, so the tag pages are in the index
-plugin-order:
-    - end:
-          - plugin-search
-```
-
-The page type writes the plugin's input and results list itself instead of including the plugin's `search.pug`, which brings an `<h1>` and a `<script>` of its own; the theme's page header stays the page's one `<h1>`:
-
-```pug
-//- theme/views/pages/search.pug
-extends ../layouts/layout.pug
-
-block main
-    include ../partials/page-header.pug
-    .search
-        input.search__input(
-            type='search'
-            aria-label=t('Search')
-            data-search-input
-            data-search-index=meta.searchIndexPath || app.searchIndexPath
-            data-results='[data-search__results]'
-        )
-        ul.search__results(data-search__results)
-```
-
-```pug
-//- theme/views/partials/scripts-extra.pug — the script on the search page only
-if meta.layout === 'pages/search.pug'
-    script(src='/js/search.js')
-```
-
-```markdown
----
-layout: pages/search.pug
-title: Search
-lead: Find a story by animal, place or season.
-slug: search
----
-```
-
-Translate `Search` (the input's label) and add the page to your menu (`config/navigation.yaml`, e.g. `- href: /search.html` / `name: Search`). The matches appear as rows like the archive's, the matched term in the accent colour; when nothing matches the list stays empty and takes no space, since the plugin prints no message.
-
 ## What a post may contain
 
 Pictures inside a post come from plugin-images' output, which the theme only styles. No raw HTML and no special classes are needed:
@@ -256,6 +199,64 @@ open_in_new_tab: true
 ```
 
 `nera check`'s opt-in rule `a11y-target-blank` reports every `target="_blank"`; a site that opens new tabs on purpose leaves it off (its default) or sets `a11y-target-blank: off` in `config/validate.yaml`. Links of the theme itself (header, footer, legal links) are internal and never open a new tab.
+
+## Search
+
+The theme styles [`@nera-static/plugin-search`](https://www.npmjs.com/package/@nera-static/plugin-search) (an optional peer) but adds no seam, key or script for it: your site gets a search page with a page type of its own, the plugin's script (`/_nera/search.js`) on that page only, and a menu item. The theme's pages stay without JavaScript.
+
+```bash
+npm install @nera-static/plugin-search
+npx nera-search     # publishes theme/views/vendor/plugin-search/search.pug; every build ships the script to /_nera/search.js
+```
+
+```yaml
+# config/search.yaml — a multilingual site: one index per language
+group_by_lang: true
+```
+
+```yaml
+# config/plugin-order.yaml — plugin-search last, so the tag pages are in the index
+plugin-order:
+    - end:
+          - plugin-search
+```
+
+The page type writes the plugin's input and results list itself instead of including the plugin's `search.pug`, which brings an `<h1>` and a `<script>` of its own; the theme's page header stays the page's one `<h1>`:
+
+```pug
+//- theme/views/pages/search.pug
+extends ../layouts/layout.pug
+
+block main
+    include ../partials/page-header.pug
+    .search
+        input.search__input(
+            type='search'
+            aria-label=t('Search')
+            data-search-input
+            data-search-index=meta.searchIndexPath || app.searchIndexPath
+            data-results='[data-search__results]'
+            data-search-empty=t('No results')
+        )
+        ul.search__results(data-search__results)
+```
+
+```pug
+//- theme/views/partials/scripts-extra.pug — the script on the search page only
+if meta.layout === 'pages/search.pug'
+    script(src='/_nera/search.js')
+```
+
+```markdown
+---
+layout: pages/search.pug
+title: Search
+lead: Find a story by animal, place or season.
+slug: search
+---
+```
+
+Translate `Search` (the input's label) and `No results` (the message when nothing matches) and add the page to your menu (`config/navigation.yaml`, e.g. `- href: /search.html` / `name: Search`). The matches appear as rows like the archive's, the matched term in the accent colour; when nothing matches the list takes no space and the plugin's message appears under the input in muted text.
 
 ## Configuration: `config/theme.yaml`
 
@@ -411,7 +412,9 @@ The language switch appears when `translations` has two or more languages and an
 
 The layout defines the blocks `head`, `header`, `main`, `footer` and `scripts`. The views and partials, all part of the contract: `layouts/layout.pug`; `partials/head.pug`, `tokens.pug`, `helpers.pug`, `header.pug`, `lang-switch.pug`, `footer.pug`, `scripts.pug`, `page-header.pug`, `post-card.pug` (one post in a list; `item`, `position` and `featured` in scope), `home-highlight.pug`, `home-series.pug` and `home-about.pug`; the seams above; the five page types.
 
-`partials/helpers.pug` defines `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. A layout of your own includes it first. It also defines `themeAnsitz`, an object the theme's own views use internally; it is not part of the contract.
+`partials/helpers.pug` defines `pageLang(page)`, `sameLang(page)`, `homeHref(lang)`, `formatDate(value, lang)`, `isoDate(value)` and `hrefFor(value, lang)`. `pageLang(page)` is the page's `lang`, else the site's, else `en`, each trimmed. A layout of your own includes it first. It also defines `neraTheme`, the object every Nera theme keeps its internal helpers in; it is not part of the contract.
+
+`theme.css` reads each token once into a custom property of its own, `--ansitz-*` (`--ansitz-accent`, `--ansitz-soft`, `--ansitz-gutter`, …). These are internal, not part of the contract: change a colour, font or size through its token in `config/theme.yaml`, which sets the `--theme-*` property.
 
 The header lies on the picture on every page that opens with one (the home hero, a post with an `image`) and sits on a hairline elsewhere; the theme decides this in CSS (`body:has(.home-hero__image, .post__media)`), without a class of its own.
 
@@ -432,8 +435,8 @@ The plugin classes the theme styles, all optional peer dependencies:
 | `@nera-static/plugin-page-pagination` | `^2.4.0` | `page-pagination`, `page-pagination__link`, `page-pagination__link--previous`, `page-pagination__link--next` |
 | `@nera-static/plugin-images` | `^1.0.3` | `nera-image`, `nera-image__caption` |
 | `@nera-static/plugin-navigation` | `^3.1.0` | `nav`, `nav--list`, `nav__item`, `nav__link`, `nav__link--active`, `nav__link--active-path` — only inside `.site-header__nav` |
-| `@nera-static/plugin-search` | `^2.3.1` | `search`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight` — only inside `.search` (see [Search](#search)) |
-| `@nera-static/plugin-social-media-links` | `^2.3.0` | `social-media-links` and its elements — only inside `.site-footer` |
+| `@nera-static/plugin-search` | `^3.0.0` | `search`, `search__input`, `search__results`, `search__item`, `search__link`, `search__description`, `search__highlight`, `search__empty` — only inside `.search` (see [Search](#search)) |
+| `@nera-static/plugin-social-media-links` | `^3.0.0` | `social-media-links` and its elements — only inside `.site-footer` |
 
 ## What your site must do
 
@@ -472,7 +475,7 @@ The theme follows semantic versioning over its contract: view, partial, seam and
 ```bash
 npm ci
 npm run lint
-npx vitest run     # builds the fixture site in temporary copies and checks it
+npm test           # builds the fixture site in temporary copies and checks it (npm run test:watch watches)
 ```
 
 The first run encodes the fixture's photographs into `test/site/.nera-cache/` (about a minute and a half); later runs reuse it. To look at the fixture site: `cd test/site && npx nera build && npx nera serve`.
