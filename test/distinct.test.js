@@ -3,8 +3,9 @@
 // Umwege is not built yet; its heading family is that of §S11.2.
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ROOT, loadYaml } from './helpers/site.js'
-import { OTHER_HEADING_FONTS } from './helpers/contract.js'
+import { loadYaml } from '@nera-static/test-utils'
+import { OTHER_HEADING_FONTS } from './contract.js'
+import { ROOT } from './variants.js'
 
 const heading = loadYaml(path.join(ROOT, 'config', 'theme.yaml')).tokens.font.heading
 const first = (stack) => stack.split(',')[0].trim().replace(/^'|'$/g, '')
