@@ -287,7 +287,7 @@ export const CONTRACT = {
     pageTypes: PAGE_TYPES.map((type) => `pages/${type}.pug`),
     blocks: BLOCKS,
     helpers: HELPERS,
-    globals: ['themeAnsitz'],
+    globals: ['neraTheme'],
     keys: THEME_KEYS,
     tokens: TOKENS,
     values: {

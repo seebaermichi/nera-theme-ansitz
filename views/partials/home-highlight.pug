@@ -1,13 +1,13 @@
-//- The highlight strip on the home (§S11.3, `blog.highlight_tag`): the
+//- The highlight strip on the home (`blog.highlight_tag`): the
 //- pictures of the newest six posts whose frontmatter `tags` contain the
 //- tag, as a contact sheet; the heading is the tag itself. Each frame links
 //- its post (the title is the link's text, hidden behind the picture). Not
 //- rendered when no post has the tag.
-if themeAnsitz.highlightPosts(pageLang({ meta })).length
+if neraTheme.highlightPosts(pageLang({ meta })).length
     section.home-highlight
-        h2= themeAnsitz.highlightTag()
+        h2= neraTheme.highlightTag()
         ol
-            each item in themeAnsitz.highlightPosts(pageLang({ meta }))
+            each item in neraTheme.highlightPosts(pageLang({ meta }))
                 li
                     a(href=item.meta.href)
                         if item.meta.image

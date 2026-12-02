@@ -143,7 +143,7 @@ describe('theme.css styles plugin-search', () => {
         for (const name of ['search__input', 'search__results', 'search__item', 'search__link', 'search__description', 'search__highlight']) {
             expect(rule(`.search .${name}`), name).not.toBe('')
         }
-        expect(rule('.site-main > .search')).toMatch(/width: min\(var\(--width\), 100% - 2 \* var\(--gutter\)\)/)
+        expect(rule('.site-main > .search')).toMatch(/width: min\(var\(--ansitz-width\), 100% - 2 \* var\(--ansitz-gutter\)\)/)
     })
 
     it('collapses an empty results list: no space, no border', () => {
@@ -153,19 +153,19 @@ describe('theme.css styles plugin-search', () => {
 
     it('draws the input in token colours with a visible focus', () => {
         const input = rule('.search .search__input')
-        expect(input).toMatch(/background: var\(--surface\)/)
-        expect(input).toMatch(/color: var\(--text\)/)
-        expect(input).toMatch(/border-bottom: 1px solid var\(--muted\)/)
+        expect(input).toMatch(/background: var\(--ansitz-surface\)/)
+        expect(input).toMatch(/color: var\(--ansitz-text\)/)
+        expect(input).toMatch(/border-bottom: 1px solid var\(--ansitz-muted\)/)
         expect(input).not.toMatch(/outline/)
-        expect(rule('.search .search__input:focus')).toMatch(/border-bottom-color: var\(--accent\)/)
+        expect(rule('.search .search__input:focus')).toMatch(/border-bottom-color: var\(--ansitz-accent\)/)
         // the outline is the global :focus-visible one, only moved closer
-        expect(rule(':focus-visible')).toMatch(/outline: 3px solid var\(--focus\)/)
+        expect(rule(':focus-visible')).toMatch(/outline: 3px solid var\(--ansitz-focus\)/)
         expect(rule('.search .search__input:focus-visible')).not.toMatch(/outline:/)
     })
 
     it('sets the description in muted and the highlight in accent (contrast pairs of §S13)', () => {
-        expect(rule('.search .search__description')).toMatch(/color: var\(--muted\)/)
-        expect(rule('.search .search__highlight')).toMatch(/color: var\(--accent\)/)
+        expect(rule('.search .search__description')).toMatch(/color: var\(--ansitz-muted\)/)
+        expect(rule('.search .search__highlight')).toMatch(/color: var\(--ansitz-accent\)/)
     })
 
     it('shrinks the input and the result titles below 900px', () => {

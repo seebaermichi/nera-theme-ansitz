@@ -10,7 +10,7 @@ import { ROOT, SEARCH_PAGES } from './variants.js'
 const builds = inject('builds')
 
 describe('Every built page', () => {
-    for (const name of ['default', 'overrides', 'noplugins', 'sub']) {
+    for (const name of ['default', 'overrides', 'noplugins', 'sub', 'lang']) {
         it(`${name}: has no <script> but on the search page, one <h1>, one main#main and the skip link first`, () => {
             for (const { file, html } of pages(builds[name].public)) {
                 // the site loads plugin-search's client there; noplugins has no search page

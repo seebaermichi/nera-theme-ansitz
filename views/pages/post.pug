@@ -1,4 +1,4 @@
-//- One post (§S4.1, §S11.7, Ansitz): the header (series line, the author
+//- One post: the header (series line, the author
 //- line with published and updated, title, lead, and location and
 //- image_note on the right), lying on the post-media seam when the post has
 //- an `image`; the body; its `facts` as a row of figures after the text;
@@ -10,16 +10,16 @@ block main
     article.post
         header.post__header
             div
-                if meta.series && themeAnsitz.seriesParts(meta.series, pageLang({ meta })).length
+                if meta.series && neraTheme.seriesParts(meta.series, pageLang({ meta })).length
                     p.post__series
                         | #{t('Series')}: #{meta.series}
                         if meta.series_part !== undefined && meta.series_part !== null && meta.series_part !== ''
                             | #{' · '}#{t('Part')} #{meta.series_part}
                 p.post__meta
-                    if meta.author || themeAnsitz.author(pageLang({ meta })).name
+                    if meta.author || neraTheme.author(pageLang({ meta })).name
                         span.post-author
-                            span.post-author__mark(aria-hidden='true')= themeAnsitz.initials(meta.author || themeAnsitz.author(pageLang({ meta })).name)
-                            span.post__author.post-author__name= meta.author || themeAnsitz.author(pageLang({ meta })).name
+                            span.post-author__mark(aria-hidden='true')= neraTheme.initials(meta.author || neraTheme.author(pageLang({ meta })).name)
+                            span.post__author.post-author__name= meta.author || neraTheme.author(pageLang({ meta })).name
                     if isoDate(meta.createdAt)
                         span
                             | #{t('Published')}#{' '}
@@ -42,20 +42,20 @@ block main
                 include ../partials/post-media.pug
         .post__body
             != content
-        if themeAnsitz.facts({ meta }).length
+        if neraTheme.facts({ meta }).length
             dl.post-facts
-                each fact in themeAnsitz.facts({ meta })
+                each fact in neraTheme.facts({ meta })
                     .post-facts__item
                         dt.post-facts__label= fact.label
                         dd.post-facts__value= fact.value
         footer.post__footer
             .post__tags
                 include ../partials/post-tags.pug
-            if meta.series && themeAnsitz.seriesParts(meta.series, pageLang({ meta })).length
+            if meta.series && neraTheme.seriesParts(meta.series, pageLang({ meta })).length
                 nav.post-series(aria-label=t('Series'))
                     h2.post-series__title= meta.series
                     ol.post-series__list
-                        each part, index in themeAnsitz.seriesParts(meta.series, pageLang({ meta }))
+                        each part, index in neraTheme.seriesParts(meta.series, pageLang({ meta }))
                             if part.meta.href === meta.href
                                 li.post-series__item.post-series__item--current
                                     span= String(index + 1).padStart(2, '0')

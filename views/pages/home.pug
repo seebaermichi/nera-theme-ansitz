@@ -1,4 +1,4 @@
-//- The front page (ROADMAP-themes §S11.7, Ansitz): the newest post with a
+//- The front page: the newest post with a
 //- picture as the hero (the hero-media seam behind its title, description,
 //- a link t('Read more'), location and image_note), the page body as the
 //- statement, the next `blog.home_posts` posts as a wall of cards, the
@@ -7,8 +7,8 @@
 extends ../layouts/layout.pug
 
 block main
-    if themeAnsitz.heroPost(pageLang({ meta }))
-        - const item = themeAnsitz.heroPost(pageLang({ meta }))
+    if neraTheme.heroPost(pageLang({ meta }))
+        - const item = neraTheme.heroPost(pageLang({ meta }))
         section.home-hero
             .home-hero__image
                 include ../partials/hero-media.pug
@@ -31,13 +31,13 @@ block main
     if String(content || '').trim()
         .home-statement
             != content
-    if themeAnsitz.homePosts(pageLang({ meta })).length
+    if neraTheme.homePosts(pageLang({ meta })).length
         section.post-list
             h2.post-list__title= t('Recent posts')
             if meta.archive_href
                 a.post-list__more(href=meta.archive_href)= t('All posts')
             ol.post-list__items
-                each item, index in themeAnsitz.homePosts(pageLang({ meta }))
+                each item, index in neraTheme.homePosts(pageLang({ meta }))
                     - const position = index
                     - const featured = index === 0
                     include ../partials/post-card.pug

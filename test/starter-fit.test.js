@@ -139,8 +139,8 @@ describe('Starter fit: home', () => {
             expect(body, selector).toMatch(/white-space: normal;/)
             expect(body, selector).toMatch(/width: auto;/)
             expect(body, selector).toMatch(/height: auto;/)
-            expect(body, selector).toMatch(/background: var\(--surface\);/)
-            expect(body, selector).toMatch(/color: var\(--text\);/)
+            expect(body, selector).toMatch(/background: var\(--ansitz-surface\);/)
+            expect(body, selector).toMatch(/color: var\(--ansitz-text\);/)
         }
         // frames with a picture keep the title hidden behind it
         expect(rule(desktopCss, '.home-highlight a span')).toMatch(/clip-path: inset\(50%\);/)
@@ -345,8 +345,8 @@ describe('Starter fit: the phone hero (§S13, addendum of 2026-11-23)', () => {
         expect(rule(phoneCss, '.post__media picture')).not.toMatch(/height/)
         expect(rule(phoneCss, '.home-hero__image img')).toMatch(/object-position: 74% 50%/)
         expect(rule(phoneCss, '.post__media img')).toMatch(/object-position: 74% 50%/)
-        expect(rule(phoneCss, '.home-hero::after')).toMatch(/rgb\(var\(--shade\)\) 58%/)
-        expect(rule(phoneCss, '.post__media::after')).toMatch(/rgb\(var\(--shade\)\) 58%/)
+        expect(rule(phoneCss, '.home-hero::after')).toMatch(/rgb\(var\(--ansitz-shade\)\) 58%/)
+        expect(rule(phoneCss, '.post__media::after')).toMatch(/rgb\(var\(--ansitz-shade\)\) 58%/)
     })
 })
 
