@@ -18,8 +18,8 @@ const pluginDir = path.dirname(require.resolve('@nera-static/plugin-search'))
 const index = (build, file) => JSON.parse(fs.readFileSync(path.join(build.public, file), 'utf-8'))
 
 const LANGS = [
-    { file: 'search.html', href: '/search.html', other: 'about.html', lang: 'en', index: 'search-index.json', twin: '/de/suche.html', title: 'Search', label: 'Search' },
-    { file: path.join('de', 'suche.html'), href: '/de/suche.html', other: path.join('de', 'ueber-mich.html'), lang: 'de', index: 'search-index.de.json', twin: '/search.html', title: 'Suche', label: 'Suche' },
+    { file: 'search.html', href: '/search.html', other: 'about.html', lang: 'en', index: 'search-index.json', twin: '/de/suche.html', title: 'Search', label: 'Search', empty: 'No results' },
+    { file: path.join('de', 'suche.html'), href: '/de/suche.html', other: path.join('de', 'ueber-mich.html'), lang: 'de', index: 'search-index.de.json', twin: '/search.html', title: 'Suche', label: 'Suche', empty: 'Keine Treffer' },
 ]
 
 // theme.css without comments, split into its rules: [selector list, body,
@@ -35,7 +35,7 @@ const rule = (selector, phone = false) => rules.find((r) => r.phone === phone &&
 const navLinks = (html, href) => tags(html, 'a').filter((a) => /nav__link/.test(a) && attr(a, 'href') === href)
 
 describe('The fixture\'s search page', () => {
-    for (const { file, href, other, lang, index: indexFile, twin, title, label } of LANGS) {
+    for (const { file, href, other, lang, index: indexFile, twin, title, label, empty } of LANGS) {
         it(`${lang}: renders the page header as its one <h1>, then the search input and an empty results list`, () => {
             const html = page(builds.default.public, file)
             expect(countTags(html, 'h1')).toBe(1)
@@ -47,6 +47,7 @@ describe('The fixture\'s search page', () => {
             expect(attr(inputs[0], 'data-search-index')).toBe(`/${indexFile}`)
             expect(attr(inputs[0], 'data-results')).toBe('[data-search__results]')
             expect(inputs[0]).toMatch(/\sdata-search-input(\s|$)/)
+            expect(attr(inputs[0], 'data-search-empty')).toBe(empty)
             expect(html).toMatch(/<ul class="search__results" data-search__results><\/ul>/)
             // the vendor template's own heading and wrapper are not used
             expect(html).not.toContain('search__title')
@@ -140,7 +141,8 @@ describe('theme.css styles plugin-search', () => {
     })
 
     it('styles each of the plugin\'s classes', () => {
-        for (const name of ['search__input', 'search__results', 'search__item', 'search__link', 'search__description', 'search__highlight']) {
+        const names = ['search__input', 'search__results', 'search__item', 'search__link', 'search__description', 'search__highlight', 'search__empty']
+        for (const name of names) {
             expect(rule(`.search .${name}`), name).not.toBe('')
         }
         expect(rule('.site-main > .search')).toMatch(/width: min\(var\(--ansitz-width\), 100% - 2 \* var\(--ansitz-gutter\)\)/)
@@ -149,6 +151,12 @@ describe('theme.css styles plugin-search', () => {
     it('collapses an empty results list: no space, no border', () => {
         expect(rule('.search .search__results:empty')).toMatch(/display: none/)
         expect(rule('.search .search__results')).not.toMatch(/border/)
+    })
+
+    it('sets the no-results message in muted, and leaves showing it to the client', () => {
+        expect(rule('.search .search__empty')).toMatch(/color: var\(--ansitz-muted\)/)
+        expect(rule('.search .search__empty')).not.toMatch(/display/)
+        expect(rule('.search .search__empty:empty')).toMatch(/display: none/)
     })
 
     it('draws the input in token colours with a visible focus', () => {

@@ -37,3 +37,4 @@ translations:
         Pagination: Blätternavigation
         # the fixture's search page (theme/views/pages/search.pug)
         Search: Suche
+        No results: Keine Treffer

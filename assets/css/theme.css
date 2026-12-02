@@ -1461,6 +1461,18 @@ span.lang-switch__link {
     font-weight: 600;
 }
 
+/* The client's "no results" message, a paragraph after the list. No display
+   here, so its hidden attribute stays in charge; while there are hits it is
+   also empty, and takes no space. */
+.search .search__empty {
+    margin: 40px 0 0;
+    color: var(--ansitz-muted);
+}
+
+.search .search__empty:empty {
+    display: none;
+}
+
 /* ---------- links that open a new tab ---------- */
 
 /* A site that opens external links in a new tab (plugin-link-attributes in

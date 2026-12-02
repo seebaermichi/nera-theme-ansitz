@@ -237,6 +237,7 @@ export const PLUGIN_CLASSES = {
             'search__link',
             'search__description',
             'search__highlight',
+            'search__empty',
         ],
     },
     '@nera-static/plugin-social-media-links': {
