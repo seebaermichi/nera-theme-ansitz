@@ -4,10 +4,10 @@
 // search-index.json, de search-index.de.json (group_by_lang); base_path
 // reaches the script, the index URL and the result links; without the plugin
 // there is no search page at all.
-import fs from 'fs'
-import path from 'path'
-import { execFileSync } from 'child_process'
-import { createRequire } from 'module'
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { createRequire } from 'node:module'
 import { describe, expect, inject, it } from 'vitest'
 import { ROOT, SEARCH_PAGES } from './helpers/site.js'
 import { attr, countTags, page, pages, tags } from './helpers/html.js'

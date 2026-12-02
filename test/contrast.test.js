@@ -1,7 +1,7 @@
 // §S15 "Contrast": the eight default pairs of §S2.7 (Ansitz adds no colour token)
 // of §S13, computed from config/theme.yaml, each reach 4.5:1 (WCAG 2.2
 // relative luminance) and match the ratios §S13 records.
-import path from 'path'
+import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { ROOT, loadYaml } from './helpers/site.js'
 
