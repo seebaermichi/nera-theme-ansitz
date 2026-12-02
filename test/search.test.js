@@ -135,7 +135,8 @@ describe('theme.css styles plugin-search', () => {
     it('scopes every rule for the plugin\'s classes under .search', () => {
         const selectors = rules.flatMap((r) => r.selectors).filter((s) => /\.search(?![\w-])|\.search__/.test(s))
         expect(selectors.length).toBeGreaterThan(10)
-        for (const selector of selectors) expect(selector).toMatch(/^(\.site-main > \.search|\.search \.search__[\w-]+)/)
+        const scoped = /^(\.site-main > \.search|\.search \.search__[\w-]+)/
+        for (const selector of selectors) expect(selector).toMatch(scoped)
     })
 
     it('styles each of the plugin\'s classes', () => {

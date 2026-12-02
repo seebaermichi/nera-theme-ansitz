@@ -94,7 +94,6 @@
         },
         "skip": {
             "css/custom-property-pattern": "temporary: a later commit renames the unprefixed internal custom properties to --ansitz-*",
-            "@stylistic/max-len": "temporary: a later commit rewrites the long test lines",
             "structure/readme-outline": "temporary: the docs commit moves the README sections into the outline order"
         }
     }

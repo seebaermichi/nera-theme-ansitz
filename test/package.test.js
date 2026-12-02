@@ -31,7 +31,8 @@ describe('Package', () => {
             expect(file.endsWith('.js')).toBe(false)
             // §S15: under assets/ only the stylesheet, the fonts and their licences
             if (file.startsWith('assets/')) {
-                expect(file).toMatch(/^assets\/(css\/theme\.css|fonts\/ansitz\/[a-z0-9-]+\.woff2|fonts\/ansitz\/OFL-[a-z0-9-]+\.txt)$/)
+                const font = /^assets\/fonts\/ansitz\/([a-z0-9-]+\.woff2|OFL-[a-z0-9-]+\.txt)$/
+                expect(file === 'assets/css/theme.css' || font.test(file), file).toBe(true)
             }
         }
         for (const family of ['instrument-serif', 'instrument-sans', 'jetbrains-mono']) {
