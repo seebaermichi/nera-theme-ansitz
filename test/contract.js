@@ -188,7 +188,7 @@ export const WITHDRAWN_CLASSES = ['callout', 'duo', 'bw', 'post-nav', 'post-card
 
 export const PUBLIC_CLASSES = [...SHELL_CLASSES, ...BLOG_CLASSES, ...ANSITZ_CLASSES]
 
-// The plugins Ansitz styles, with the peer floors (§S11.1).
+// The peers whose classes Ansitz styles, with their floors (§S11.1).
 export const PLUGIN_CLASSES = {
     '@nera-static/plugin-tags': {
         range: '^3.4.1',
@@ -263,6 +263,17 @@ export const OTHER_HEADING_FONTS = {
 // The plugin data a view must never read (it reaches a page through a seam
 // the site fills).
 export const PLUGIN_DATA = ['tagLinks', 'tagCloud', 'taggedPages', 'pagePagination', 'images', 'socialMediaLinks', 'feeds', 'nav']
+
+// Plugins whose classes the theme styles without declaring them as peers.
+// plugin-link-attributes: the rule only keeps the new-tab arrow out of a
+// link's name, and an optional peer ^3.2.0 would make npm refuse the theme
+// (ERESOLVE) in a site that still has an older version.
+export const NON_PEER_PLUGIN_CLASSES = {
+    '@nera-static/plugin-link-attributes': {
+        range: '^3.2.0',
+        classes: ['nera-new-tab-hint'],
+    },
+}
 
 // The peers, in the order of PLUGIN_CLASSES.
 export const PLUGINS = Object.keys(PLUGIN_CLASSES)

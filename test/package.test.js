@@ -69,7 +69,7 @@ describe('Package', () => {
         expect(pkg.dependencies).toBeUndefined()
     })
 
-    it('declares every plugin Ansitz styles as an optional peer at the decided range', () => {
+    it('declares every plugin of PLUGIN_CLASSES as an optional peer at the decided range', () => {
         const expected = Object.fromEntries(
             Object.entries(PLUGIN_CLASSES).map(([name, { range }]) => [name, range]),
         )
