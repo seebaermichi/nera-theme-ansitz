@@ -66,6 +66,8 @@ export const VARIANTS = {
         for (const dir of ['vendor', 'partials', 'pages']) {
             fs.rmSync(path.join(site, 'theme', 'views', dir), { recursive: true, force: true })
         }
+        // The about page links a tag page, which only plugin-tags writes.
+        appendYaml(site, 'validate.yaml', 'links:\n    allowed_paths: [/tags, /de/tags]')
     },
     // Every post on the home, so the post without a picture is in the wall.
     allposts: (site) => {
